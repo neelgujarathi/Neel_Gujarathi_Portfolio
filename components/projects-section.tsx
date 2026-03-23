@@ -47,7 +47,7 @@ const projects = [
       "One-click meeting creation & join via unique room IDs",
       "Auto-reconnect and session handling for uninterrupted calls"
     ],
-    videoUrl: "/videos/zoomClone.webm",
+    videoUrl: "/videos/ZoomClone.webm",
     github : "https://github.com/neelgujarathi/ZoomClone",
     access: "https://zoomclone-project.onrender.com/"
   },

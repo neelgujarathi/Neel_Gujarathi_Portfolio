@@ -60,8 +60,7 @@ Currently focused on mastering Data Structures & Algorithms, modern web technolo
                   variant="outline"
                   className="border-border hover:border-green-500/50 hover:bg-green-500/10 hover:text-green-400 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)] rounded-lg px-6 py-6 text-base transition-all duration-300"
                 >
-                  {/* /NeelGujarathi_Resume.pdf */}
-                  <a href="" target="_blank">
+                  <a href="/NeelGujarathi_Resume.pdf" target="_blank">
                     <FileText className="w-5 h-5 mr-2" />
                     Download CV
                   </a>
