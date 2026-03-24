@@ -85,7 +85,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
       {/* Brand */}
       <h1 className="text-4xl font-bold mb-12">
-        <span className="text-foreground">Backend</span>
+        <span className="text-foreground">Software</span>
         <span className="text-primary">.Dev</span>
       </h1>
 
