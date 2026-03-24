@@ -257,9 +257,6 @@ export function ProjectsSection() {
                           <Play className="w-4 h-4 mr-2" />
                           Play Video
                         </Button>
-                        <p className="text-xs text-muted-foreground mt-3">
-                          Add video to /public/videos/{activeProject.id}-demo.mp4
-                        </p>
                       </div>
                     )}
                   </div>
