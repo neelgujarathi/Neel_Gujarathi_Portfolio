@@ -16,7 +16,7 @@ const navItems = [
   { label: "Articles", href: "#articles", hoverColor: "hover:text-pink-400" },
   { label: "Soft Skills", href: "#soft-skills", hoverColor: "hover:text-teal-400" },
   { label: "Learning", href: "#learning", hoverColor: "hover:text-lime-400" },
-   { label: "Resume", href: "/NeelGujarathi_Resume.pdf", hoverColor: "hover:text-indigo-400" },
+   { label: "Resume", href: "/Neel Gujarathi - Software Developer.pdf", hoverColor: "hover:text-indigo-400" },
 ]
 
 export function Navbar() {
