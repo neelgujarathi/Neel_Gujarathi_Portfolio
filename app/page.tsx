@@ -17,6 +17,7 @@ import { SoftSkillsSection } from "@/components/soft-skills-section"
 import { LearningSection } from "@/components/learning-section"
 import { ContactSection } from "@/components/contact-section"
 import { ExperienceSection } from "@/components/experience-section"
+import { RecommendationsSection } from "@/components/Recommendation"
 
 export default function HomePage() {
   const [mounted, setMounted] = useState(false)
@@ -65,6 +66,7 @@ export default function HomePage() {
           <SkillsSection />
           <ExperienceSection/>
           <EducationSection />
+          <RecommendationsSection/>
           <CertificatesSection />
           <AchievementsSection />
           {/* <CodeProfilesSection /> */}

@@ -15,28 +15,28 @@ const skillCategories = [
     icon: Server,
     color: "text-green-400",
     bgColor: "bg-green-400/10",
-    skills: ["RESTAPI", "Node.js", "Express", "PHP", "Web Socket"],
+    skills: ["RESTAPI", "Node.js", "Express", "PHP", "Web Socket", "WebRTC"],
   },
   {
     title: "Databases",
     icon: Database,
     color: "text-amber-400",
     bgColor: "bg-amber-400/10",
-    skills: ["MongoDB", "MySQL"],
+    skills: ["MongoDB", "MySQL", "Firebase DB"],
   },
   {
     title: "Tools",
     icon: Wrench,
     color: "text-purple-400",
     bgColor: "bg-purple-400/10",
-    skills: ["Git", "VS Code", "Postman", "Linux", "Firebase", "Render","Bootstrap & Material UI"],
+    skills: ["Git", "VS Code", "Postman", "Linux", "Firebase", "Render","Bootstrap & Material UI", "Vercel", "Swagger"],
   },
   {
     title: "Core Concepts",
     icon: Brain,
     color: "text-pink-400",
     bgColor: "bg-pink-400/10",
-    skills: ["DSA", "Object - Oriented Programming", "Operating System", "API Design", "DB Fundamentals", "System Design Basics"],
+    skills: ["DSA", "Object - Oriented Programming", "Operating System", "Computer Networks", "API Design", "DB Fundamentals", "System Design Basics"],
   },
   
 ]

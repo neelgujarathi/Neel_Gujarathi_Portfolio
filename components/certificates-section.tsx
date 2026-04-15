@@ -8,13 +8,21 @@ const certificates = [
   {
     id: 1,
     name: "Internship Completion Certificate",
+    issuer: "Rebert Technology Pvt Ltd",
+    date: "2025",
+    image: "/certificates/rebert.jpg",
+    skills: ["React", "Node.js", "Express.js", "MongoDB", "RESTful API", "Git", "Firebase"],
+  },
+  {
+    id: 2,
+    name: "Internship Completion Certificate",
     issuer: "MentxTV",
     date: "2025",
     image: "/certificates/internship1.jpg",
     skills: ["Typescript", "React", "MongoDB"],
   },
   {
-    id: 2,
+    id: 3,
     name: "MERN Stack Development Certificate",
     issuer: "Apna College",
     date: "2025",
@@ -22,7 +30,7 @@ const certificates = [
     skills: ["React", "Node.js", "Express.js", "MongoDB", "REstful API"],
   },
   {
-    id: 3,
+    id: 4,
     name: "Software Engineering Job Simulation Certificate",
     issuer: "JP Morgan Chase & Co.",
     date: "2025",
@@ -30,7 +38,7 @@ const certificates = [
     skills: ["software fundamentals", "Communication skills", "CPP"],
   },
   {
-    id: 4,
+    id: 5,
     name: "Generative AI Unleashing Certificate",
     issuer: "Infosys",
     date: "2025",
@@ -38,7 +46,7 @@ const certificates = [
     skills: ["AI fundamentals", "GenAI", "ML basics"],
   },
   {
-    id: 5,
+    id: 6,
     name: "GenAI Powered Data Analytics Certificate",
     issuer: "Tata",
     date: "2025",
@@ -46,7 +54,7 @@ const certificates = [
     skills: ["Data Analytics", "SQL"],
   },
   {
-    id: 6,
+    id: 7,
     name: "Technology Job Simulation Certificate",
     issuer: "Deloitte",
     date: "2025",
@@ -54,7 +62,7 @@ const certificates = [
     skills: ["New Technology Introducations", "Scalability", "Architecture"],
   },
   {
-    id: 7,
+    id: 8,
     name: "Research Paper Publication Certificate",
     issuer: "Own Research",
     date: "2024",
@@ -62,7 +70,7 @@ const certificates = [
     skills: ["Research", "Paper Formatting", "Presentation"],
   },
   {
-    id: 8,
+    id: 9,
     name: "Solutions Architecture Job Simulation Certificate",
     issuer: "Amazon Web Services",
     date: "2025",
@@ -70,7 +78,7 @@ const certificates = [
     skills: ["System Architecture", "Work Flow"],
   },
   {
-    id: 9,
+    id: 10,
     name: "Industrial Training Completion Certificate",
     issuer: "Sumago",
     date: "2023",
@@ -78,13 +86,14 @@ const certificates = [
     skills: ["HTML", "CSS", "jQuery", "JavaScript", "PHP"],
   },
   {
-    id:10,
+    id:11,
     name: "Best Web Design Award Certificate",
     issuer: "Sumago",
     date: "2023",
     image: "/certificates/award.jpg",
     skills: ["HTML", "CSS", "jQuery", "JavaScript", "PHP"],
   },
+  
 ]
 
 export function CertificatesSection() {
