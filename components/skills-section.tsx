@@ -58,7 +58,7 @@ export function SkillsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category) => {
             const hoverColors: Record<string, string> = {
               "Languages": "hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]",
@@ -71,23 +71,23 @@ export function SkillsSection() {
             return (
               <div
                 key={category.title}
-                className={`p-5 rounded-xl bg-card border border-border ${hoverColors[category.title]} transition-all duration-300 group`}
+                className={`p-8 rounded-2xl bg-card border border-border ${hoverColors[category.title]} transition-all duration-300 group`}
               >
                 <div
-                  className={`w-10 h-10 rounded-xl ${category.bgColor} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}
+                  className={`w-14 h-14 rounded-xl ${category.bgColor} flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
                 >
-                  <category.icon className={`w-5 h-5 ${category.color}`} />
+                  <category.icon className={`w-7 h-7 ${category.color}`} />
                 </div>
 
-                <h3 className="text-base font-semibold mb-3 text-foreground">
+                <h3 className="text-xl font-semibold mb-4 text-foreground">
                   {category.title}
                 </h3>
 
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {category.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="text-muted-foreground text-xs leading-snug hover:text-foreground transition-colors"
+                      className="text-muted-foreground text-sm leading-relaxed hover:text-foreground transition-colors"
                     >
                       {skill}
                     </li>
