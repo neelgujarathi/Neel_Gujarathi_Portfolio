@@ -83,11 +83,11 @@ export function SkillsSection() {
                   {category.title}
                 </h3>
 
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {category.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="text-muted-foreground text-sm leading-relaxed hover:text-foreground transition-colors"
+                      className="text-muted-foreground text-lg leading-relaxed hover:text-foreground transition-colors"
                     >
                       {skill}
                     </li>
