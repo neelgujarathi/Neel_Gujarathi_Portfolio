@@ -1,20 +1,50 @@
 "use client"
 
 import { useState } from "react"
-import { Globe, Heart, BookOpen, Cpu, ShoppingCart, Play, X } from "lucide-react"
+import { Globe, Heart, BookOpen, Cpu, ShoppingCart, Play, X, Sprout } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const projects = [
   {
-    id: "aura",
+    id: "agrinova",
     number: "01",
+    name: "AgriNova - AI-Powered Smart Agriculture Platform",
+    icon: Sprout,
+    tagline: "Multi-Role Agri-Tech Ecosystem with AI Crop Diagnostics, Voice Assistant & Marketplace",
+    tags: [
+      "TypeScript", "TanStack Query", "Java SpringBoot", "LLM","RAG", "LangChain",
+      "FastAPI", "Python",  "GroqCloud API", "OpenRouter", "RESTful APIs",
+      "PostgreSQL", "Supabase","WebSocket","Render", "Vercel","TailwindCSS",
+    ],
+    problem:
+      "Indian farmers lack a single platform that connects them to AI-driven agronomic guidance, real-time market intelligence, equipment rentals, and buyer discovery — forcing them to rely on fragmented WhatsApp groups, middlemen, and guesswork for crop health decisions. Existing agri-tech tools are either English-only (excluding regional-language farmers), text-only (unusable for low-literacy users), or single-purpose (weather-only, price-only), with no unified system connecting farmers, buyers, agronomy experts, equipment owners, and delivery partners. AgriNova was built to close this gap with one platform serving all seven stakeholder roles in the agricultural supply chain.",
+    architecture:
+      "React + TypeScript Frontend (7 role-based portals: Farmer, Buyer, Expert, Equipment Owner, Customer, Delivery Partner, Admin) → RESTful Core API (auth, verification, orders, dashboards, PostgreSQL) + Python/FastAPI AI Microservice (Groq Whisper for multilingual voice transcription, Llama 3.3 tool-calling agent for weather/mandi-price/knowledge retrieval, OpenRouter/Gemini 2.5 Flash Vision for crop image diagnostics) → WebSocket layer for real-time farmer↔buyer↔expert messaging → TanStack Query + axios-cache-interceptor for client-side data caching across all portals.",
+    tradeoffs:
+      "Split the AI workload into a dedicated Python/FastAPI microservice separate from the main SpringBoot backend — trading single-deployment simplicity for access to Python's LLM/audio tooling (Groq SDK, gTTS, pydub) and independent scaling of AI-heavy endpoints. For the multi-module diagnostic report, chose to fetch each selected module (crop health, disease detection, weather, etc.) as an independent parallel LLM call rather than one combined prompt — increasing total API calls but eliminating the failure mode where a vision-heavy prompt would silently starve text-only modules of attention, trading a few hundred milliseconds of extra latency for reliability of output. On the frontend, prioritized stale-while-revalidate caching (60s TTL) over always-fresh data for dashboard stats, accepting brief data staleness in exchange for near-instant repeat page loads across 50+ routes.",
+    features: [
+      "AI Crop Diagnostic Reports — farmers select from 10 analysis modules (crop health, disease/pest detection, weather, irrigation, fertilizer, market price, profit/ROI, harvest readiness); vision-capable LLM analyzes uploaded crop/soil photos and generates a structured, downloadable PDF report with a professional letterhead",
+      "Multilingual Voice Farm Assistant — speech-to-text via Groq Whisper with language-specific prompting (Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali), tool-calling agent that autonomously decides when to fetch live weather, mandi prices, or agronomic knowledge, and responds with generated speech (gTTS) in the farmer's language",
+      "7 Role-Based Portals with route-level access control — Farmer, Buyer, Expert, Equipment Owner, Customer, Delivery Partner, and Admin, each with tailored dashboards, analytics, and workflows",
+      "Real-Time Messaging — WebSocket-based chat between farmers, buyers, and agronomy experts for direct negotiation and consultation",
+      "Farmer Verification Workflow — document-based KYC gating access to marketplace features, with pending/approved/rejected states and admin review dashboard",
+      "One-Click PDF Report Generation — client-side rendering of AI diagnostic results into a branded, print-ready PDF via html2pdf.js, no server round-trip required",
+      "Performance-Optimized Multi-Page Architecture — response caching, background prefetching, and cold-start mitigation (backend keep-alive pings) across 50+ routes to eliminate redundant loading states on navigation"
+    ],
+    videoUrl: "/videos/AgriNova-compressed.mp4",
+    github: "https://github.com/neelgujarathi/AgriNova", 
+    access: "https://agrinova-omega-ten.vercel.app" 
+  },
+  {
+    id: "aura",
+    number: "02",
     name: "CareerConnect - AI Powered Job Portal",
     icon: Globe,
     tagline: "AI-Powered Hiring & Interview Preparation Platform",
     tags: ["GroqCloud API", "Node.js", "Express.js", "Mongo DB", "React.js", "Postman", "GitHub", "Render", "Cloudinary"],
     problem:
       "Current recruitment systems are highly fragmented and inefficient. Job seekers often apply blindly without understanding how well their skills match a role, while recruiters spend significant time manually screening resumes with limited insights into candidate suitability. Additionally, there is a lack of intelligent feedback systems — candidates do not receive guidance on missing skills, interview preparation, or career direction, and recruiters lack tools to generate structured job descriptions or analyze applicant data effectively. This gap leads to poor hiring decisions, low transparency, and inefficient communication between candidates and recruiters.",
-    architecture: "React Frontend → Node.js/Express Backend → MongoDB Atlas + Cloudinary → GroqCloud AI APIs → WebSocket (Real-time Communication)",
+    architecture: "React Frontend → Node.js/Express Backend → MongoDB + Cloudinary → GroqCloud AI APIs → WebSocket (Real-time Communication)",
     tradeoffs:
       "Chose MongoDB for flexible schema design to handle dynamic resumes and job data, at the cost of complex relational querying compared to SQL databases. Prioritized development speed and scalability over strict relational consistency.",
     features: [
@@ -30,7 +60,7 @@ const projects = [
   },
   {
     id: "petguard",
-    number: "02",
+    number: "03",
     name: "ZoomClone - Real Time Video Calling Web App",
     icon: Heart,
     tagline: "Real-Time Video Communication Platform with WebRTC & Scalable Socket Architecture",
@@ -53,7 +83,7 @@ const projects = [
   },
   {
     id: "gyansetu",
-    number: "03",
+    number: "04",
     name: "Wanderlust : Accommodation Booking site",
     icon: BookOpen,
     tagline: "Full-Stack Accommodation Booking Platform with Secure Listings & Cloud Media Management",
@@ -76,7 +106,7 @@ const projects = [
   },
   {
     id: "cuda",
-    number: "04",
+    number: "05",
     name: "E-Commerce Offset Printing Product Website",
     icon: Cpu,
     tagline: "Custom Printing E-Commerce Platform with Dynamic Order Management & Email Automation",
@@ -99,7 +129,7 @@ const projects = [
   },
   {
     id: "ecommerce",
-    number: "05",
+    number: "06",
     name: "Task Management System",
     icon: ShoppingCart,
     tagline: "Full-Stack Task Management System with Role-Based Access & Real-Time Notifications.",
