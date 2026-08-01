@@ -7,6 +7,14 @@ import { Button } from "@/components/ui/button"
 const certificates = [
   {
     id: 1,
+    name: "Forward Program Certificate",
+    issuer: "McKinsey.org",
+    date: "Jun 2026",
+    image: "/certificates/forward program certificate.png",
+    skills: ["Problem-Solving", "Structured Communication", "Adaptability & Resilience", "Digital Toolkit", "Future-of-Work Skills"],
+  },
+  {
+    id: 2,
     name: "Internship Completion Certificate",
     issuer: "Rebert Technology Pvt Ltd",
     date: "2025",
@@ -14,7 +22,7 @@ const certificates = [
     skills: ["React", "Node.js", "Express.js", "MongoDB", "RESTful API", "Git", "Firebase"],
   },
   {
-    id: 2,
+    id: 3,
     name: "Internship Completion Certificate",
     issuer: "MentxTV",
     date: "2025",
@@ -22,7 +30,7 @@ const certificates = [
     skills: ["Typescript", "React", "MongoDB"],
   },
   {
-    id: 3,
+    id: 4,
     name: "MERN Stack Development Certificate",
     issuer: "Apna College",
     date: "2025",
@@ -30,7 +38,7 @@ const certificates = [
     skills: ["React", "Node.js", "Express.js", "MongoDB", "REstful API"],
   },
   {
-    id: 4,
+    id: 5,
     name: "Software Engineering Job Simulation Certificate",
     issuer: "JP Morgan Chase & Co.",
     date: "2025",
@@ -38,7 +46,7 @@ const certificates = [
     skills: ["software fundamentals", "Communication skills", "CPP"],
   },
   {
-    id: 5,
+    id: 6,
     name: "Generative AI Unleashing Certificate",
     issuer: "Infosys",
     date: "2025",
@@ -46,7 +54,7 @@ const certificates = [
     skills: ["AI fundamentals", "GenAI", "ML basics"],
   },
   {
-    id: 6,
+    id: 7,
     name: "GenAI Powered Data Analytics Certificate",
     issuer: "Tata",
     date: "2025",
@@ -54,7 +62,7 @@ const certificates = [
     skills: ["Data Analytics", "SQL"],
   },
   {
-    id: 7,
+    id: 8,
     name: "Technology Job Simulation Certificate",
     issuer: "Deloitte",
     date: "2025",
@@ -62,7 +70,7 @@ const certificates = [
     skills: ["New Technology Introducations", "Scalability", "Architecture"],
   },
   {
-    id: 8,
+    id: 9,
     name: "Research Paper Publication Certificate",
     issuer: "Own Research",
     date: "2024",
@@ -70,7 +78,7 @@ const certificates = [
     skills: ["Research", "Paper Formatting", "Presentation"],
   },
   {
-    id: 9,
+    id: 10,
     name: "Solutions Architecture Job Simulation Certificate",
     issuer: "Amazon Web Services",
     date: "2025",
@@ -78,7 +86,7 @@ const certificates = [
     skills: ["System Architecture", "Work Flow"],
   },
   {
-    id: 10,
+    id: 11,
     name: "Industrial Training Completion Certificate",
     issuer: "Sumago",
     date: "2023",
@@ -86,7 +94,7 @@ const certificates = [
     skills: ["HTML", "CSS", "jQuery", "JavaScript", "PHP"],
   },
   {
-    id:11,
+    id: 12,
     name: "Best Web Design Award Certificate",
     issuer: "Sumago",
     date: "2023",

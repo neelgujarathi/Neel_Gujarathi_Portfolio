@@ -8,7 +8,7 @@ const education = [
     institution: "Sinhgad College Of Engineering",
     location: "Pune, India",
     duration: "2024 - 2027",
-    grade: "CGPA: 9.57/10 - Currently in 3rd year",
+    grade: "CGPA: 9.57/10 - Currently in 4th year",
     highlights: [
       "Specialized in Data Structures & Algorithms",
       "Coursework: Operating Systems, DBMS, Computer Networks, System Design",
