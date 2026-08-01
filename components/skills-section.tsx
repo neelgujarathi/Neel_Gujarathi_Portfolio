@@ -1,6 +1,6 @@
 "use client"
 
-import { Code2, Server, Database, Wrench, Brain } from "lucide-react"
+import { Code2, Server, Database, Wrench, Brain, Cpu } from "lucide-react"
 
 const skillCategories = [
   {
@@ -15,14 +15,14 @@ const skillCategories = [
     icon: Server,
     color: "text-green-400",
     bgColor: "bg-green-400/10",
-    skills: ["SpringBoot","Spring Security","Spring Data JPA,","Hibernate","RESTAPI", "Node.js", "Express", "FastAPI" ,"PHP", "Web Socket", "WebRTC"],
+    skills: ["Spring Boot", "Spring Security", "Spring Data JPA", "Hibernate", "REST API", "Node.js", "Express", "FastAPI", "PHP", "WebSocket", "WebRTC"],
   },
   {
     title: "Generative AI",
     icon: Brain,
     color: "text-pink-400",
     bgColor: "bg-pink-400/10",
-    skills: ["Multi-modal LLM Integration", "Large Language Models", "Retrieval-Augmented Generation (RAG)", "LangChain", "Hugging Face", "API Integration", "Transformers", "Generative AI Pipelines", "PyTorch", "TensorFlow","Prompt Engineering"],
+    skills: ["Multi-modal LLM Integration", "Large Language Models", "Retrieval-Augmented Generation (RAG)", "LangChain", "Hugging Face", "API Integration", "Transformers", "Generative AI Pipelines", "PyTorch", "TensorFlow", "Prompt Engineering"],
   },
   {
     title: "Databases",
@@ -36,16 +36,15 @@ const skillCategories = [
     icon: Wrench,
     color: "text-purple-400",
     bgColor: "bg-purple-400/10",
-    skills: ["Git", "VS Code", "Postman", "Linux", "Firebase", "Render","Bootstrap & Material UI", "Vercel", "Swagger"],
+    skills: ["Git", "VS Code", "Postman", "Linux", "Firebase", "Render", "Bootstrap & Material UI", "Vercel", "Swagger"],
   },
   {
     title: "Core Concepts",
-    icon: Brain,
-    color: "text-pink-400",
+    icon: Cpu,
+    color: "text-red-400",
     bgColor: "bg-red-400/10",
-    skills: ["DSA", "Object - Oriented Programming", "Operating System", "Computer Networks", "API Design", "DB Fundamentals", "System Design Basics"],
+    skills: ["DSA", "Object-Oriented Programming", "Operating System", "Computer Networks", "API Design", "DB Fundamentals", "System Design Basics"],
   },
-  
 ]
 
 export function SkillsSection() {
@@ -59,43 +58,44 @@ export function SkillsSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
           {skillCategories.map((category) => {
             const hoverColors: Record<string, string> = {
               "Languages": "hover:border-cyan-500/50 hover:shadow-[0_0_30px_rgba(6,182,212,0.15)]",
               "Backend": "hover:border-green-500/50 hover:shadow-[0_0_30px_rgba(34,197,94,0.15)]",
+              "Generative AI": "hover:border-pink-500/50 hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]",
               "Databases": "hover:border-amber-500/50 hover:shadow-[0_0_30px_rgba(245,158,11,0.15)]",
               "Tools": "hover:border-purple-500/50 hover:shadow-[0_0_30px_rgba(168,85,247,0.15)]",
-              "Core Concepts": "hover:border-pink-500/50 hover:shadow-[0_0_30px_rgba(236,72,153,0.15)]",
+              "Core Concepts": "hover:border-red-500/50 hover:shadow-[0_0_30px_rgba(239,68,68,0.15)]",
             }
             return (
-            <div
-              key={category.title}
-              className={`p-6 rounded-xl bg-card border border-border ${hoverColors[category.title]} transition-all duration-300 group`}
-            >
               <div
-                className={`w-12 h-12 rounded-xl ${category.bgColor} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}
+                key={category.title}
+                className={`p-5 rounded-xl bg-card border border-border ${hoverColors[category.title]} transition-all duration-300 group`}
               >
-                <category.icon className={`w-6 h-6 ${category.color}`} />
+                <div
+                  className={`w-10 h-10 rounded-xl ${category.bgColor} flex items-center justify-center mb-3 group-hover:scale-110 transition-transform`}
+                >
+                  <category.icon className={`w-5 h-5 ${category.color}`} />
+                </div>
+
+                <h3 className="text-base font-semibold mb-3 text-foreground">
+                  {category.title}
+                </h3>
+
+                <ul className="space-y-2">
+                  {category.skills.map((skill) => (
+                    <li
+                      key={skill}
+                      className="text-muted-foreground text-xs leading-snug hover:text-foreground transition-colors"
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              
-              <h3 className="text-lg font-semibold mb-4 text-foreground">
-                {category.title}
-              </h3>
-              
-              <ul className="space-y-3">
-                {category.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="text-muted-foreground text-sm hover:text-foreground transition-colors"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )})}
-          
+            )
+          })}
         </div>
       </div>
     </section>
