@@ -384,30 +384,9 @@ export function ProjectsSection() {
                     <h4 className="text-sm font-semibold text-red-400 uppercase mb-3">
                       Trade-offs
                     </h4>
-
-                    <ul className="list-disc pl-5 space-y-3 text-muted-foreground text-sm leading-relaxed">
-                      {(Array.isArray(activeProject.tradeoffs)
-                        ? activeProject.tradeoffs
-                        : [activeProject.tradeoffs]
-                      ).map((tradeoff: string, index: number) => {
-                        const separatorIndex = tradeoff.indexOf(":");
-
-                        return (
-                          <li key={index}>
-                            {separatorIndex !== -1 ? (
-                              <>
-                                <strong className="text-foreground">
-                                  {tradeoff.substring(0, separatorIndex)}:
-                                </strong>
-                                {tradeoff.substring(separatorIndex + 1)}
-                              </>
-                            ) : (
-                              tradeoff
-                            )}
-                          </li>
-                        );
-                      })}
-                    </ul>
+                    <p className="text-muted-foreground text-sm leading-relaxed">
+                      {activeProject.tradeoffs}
+                    </p>
                   </div>
 
                   {/* Features */}
