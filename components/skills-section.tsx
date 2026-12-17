@@ -36,7 +36,7 @@ const skillCategories = [
     icon: Wrench,
     color: "text-purple-400",
     bgColor: "bg-purple-400/10",
-    skills: ["Git", "VS Code", "Postman", "Linux", "Firebase", "Render", "Bootstrap & Material UI", "Vercel", "Swagger"],
+    skills: ["Git", "Redis","Apache Kafka", "VS Code", "Postman", "Linux", "Firebase", "Render", "Bootstrap & Material UI", "Vercel", "Swagger"],
   },
   {
     title: "Core Concepts",
