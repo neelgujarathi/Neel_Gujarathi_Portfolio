@@ -21,17 +21,19 @@ const projects = [
       "Organizations manage large volumes of internal documents, making it difficult for employees to quickly find accurate and relevant information across scattered knowledge repositories. Traditional document management systems lack intelligent search, while basic AI chatbots often fail to enforce document-level access permissions and provide reliable source references. Additionally, organizations need centralized control over AI usage, token consumption, and operational costs. KnowledgeHub AI addresses these challenges through a secure, AI-powered knowledge management platform with permission-aware RAG, intelligent document management, and centralized AI governance.",
     architecture:
       "React + TypeScript Frontend (Super Admin, Department Manager, Knowledge Editor, Employee, and Guest interfaces) → Spring Boot Core Backend (JWT authentication, Spring Security, RBAC, document permissions, user onboarding, document lifecycle, audit logging, and AI governance) → PostgreSQL (users, departments, permissions, document metadata, versions, and governance records). The backend integrates with a separate Python/FastAPI AI service powered by LangChain and RAG, using ChromaDB for vector-based retrieval and configurable embedding and LLM providers for context-aware responses with source references.Redis supports caching and rate limiting, while Apache Kafka handles asynchronous announcement processing.",
-   tradeoffs: `Separate AI Service: Kept AI processing in a dedicated Python/FastAPI service instead of mixing LLM and document-retrieval logic into the Spring Boot backend.
+   tradeoffs: [
+  "Separate AI Service: Kept AI processing in a dedicated Python/FastAPI service instead of mixing LLM and document-retrieval logic into the Spring Boot backend.",
 
-Security Before AI Retrieval: Designed document-level authorization as part of the retrieval workflow so that unauthorized document content is not passed into the AI generation context.
+  "Security Before AI Retrieval: Designed document-level authorization as part of the retrieval workflow so that unauthorized document content is not passed into the AI generation context.",
 
-Centralized AI Governance: Introduced employee-level token allocation, usage limits, and budget controls to make AI consumption manageable rather than allowing unrestricted model usage.
+  "Centralized AI Governance: Introduced employee-level token allocation, usage limits, and budget controls to make AI consumption manageable rather than allowing unrestricted model usage.",
 
-Configurable Model Strategy: Designed model selection around query complexity and configurable model providers to balance response quality, latency, and API costs.
+  "Configurable Model Strategy: Designed model selection around query complexity and configurable model providers to balance response quality, latency, and API costs.",
 
-Asynchronous Processing: Used Kafka for announcement processing to separate asynchronous event handling from the main request-response workflow.
+  "Asynchronous Processing: Used Kafka for announcement processing to separate asynchronous event handling from the main request-response workflow.",
 
-Performance Controls: Used Redis-based caching and rate limiting to reduce repeated processing and control request frequency.`,
+  "Performance Controls: Used Redis-based caching and rate limiting to reduce repeated processing and control request frequency."
+],
 features: [
       "Permission-Aware RAG & Enterprise AI Search — Employees can ask natural-language questions about approved internal documents. Retrieval respects user permissions, and generated responses include relevant source references and document context.",
       "Advanced Document Lifecycle Management — Upload and manage multiple document versions, compare versions, select active versions, manage document expiration, and control document availability",
@@ -382,9 +384,30 @@ export function ProjectsSection() {
                     <h4 className="text-sm font-semibold text-red-400 uppercase mb-3">
                       Trade-offs
                     </h4>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
-                      {activeProject.tradeoffs}
-                    </p>
+
+                    <ul className="list-disc pl-5 space-y-3 text-muted-foreground text-sm leading-relaxed">
+                      {(Array.isArray(activeProject.tradeoffs)
+                        ? activeProject.tradeoffs
+                        : [activeProject.tradeoffs]
+                      ).map((tradeoff: string, index: number) => {
+                        const separatorIndex = tradeoff.indexOf(":");
+
+                        return (
+                          <li key={index}>
+                            {separatorIndex !== -1 ? (
+                              <>
+                                <strong className="text-foreground">
+                                  {tradeoff.substring(0, separatorIndex)}:
+                                </strong>
+                                {tradeoff.substring(separatorIndex + 1)}
+                              </>
+                            ) : (
+                              tradeoff
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
                   </div>
 
                   {/* Features */}
