@@ -1,13 +1,49 @@
 "use client"
 
 import { useState } from "react"
-import { Globe, Heart, BookOpen, Cpu, ShoppingCart, Play, X, Sprout } from "lucide-react"
+import { Globe, Heart, BookOpen, Cpu, ShoppingCart, Play, X, Sprout, BrainCircuit } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const projects = [
+    {
+    id: "knowledgehub",
+    number: "01",
+    name: "KnowledgeHub AI – Enterprise AI-Powered Knowledge Management & Document Intelligence Platform",
+    icon: BrainCircuit,
+    tagline: "Secure Enterprise Knowledge Platform with Permission-Aware RAG, Intelligent Document Lifecycle Management, and AI Governance",
+    tags: [
+      "Java 17+", "Spring Boot ", "Spring Security", "Spring Data JPA","React", "TypeScript",
+      "Python",  "FastAPI", "LangChain", "RAG", "GroqCloud API", "ChromaDB", "PostgreSQL", "Redis", 
+      "Apache Kafka", "RESTful APIs", "JWT",
+
+    ],
+    problem:
+      "Organizations manage large volumes of internal documents, making it difficult for employees to quickly find accurate and relevant information across scattered knowledge repositories. Traditional document management systems lack intelligent search, while basic AI chatbots often fail to enforce document-level access permissions and provide reliable source references. Additionally, organizations need centralized control over AI usage, token consumption, and operational costs. KnowledgeHub AI addresses these challenges through a secure, AI-powered knowledge management platform with permission-aware RAG, intelligent document management, and centralized AI governance.",
+    architecture:
+      "React + TypeScript Frontend (Super Admin, Department Manager, Knowledge Editor, Employee, and Guest interfaces) → Spring Boot Core Backend (JWT authentication, Spring Security, RBAC, document permissions, user onboarding, document lifecycle, audit logging, and AI governance) → PostgreSQL (users, departments, permissions, document metadata, versions, and governance records). The backend integrates with a separate Python/FastAPI AI service powered by LangChain and RAG, using ChromaDB for vector-based retrieval and configurable embedding and LLM providers for context-aware responses with source references.Redis supports caching and rate limiting, while Apache Kafka handles asynchronous announcement processing.",
+    tradeoffs:
+      "Separate AI Service: Kept AI processing in a dedicated Python/FastAPI service instead of mixing LLM and document-retrieval logic into the Spring Boot backend. This separates core business operations from AI-specific dependencies and makes the two services independently maintainable.<br />Security Before AI Retrieval: Designed document-level authorization as part of the retrieval workflow so that unauthorized document content is not passed into the AI generation context. <br />Centralized AI Governance: Introduced employee-level token allocation, usage limits, and budget controls to make AI consumption manageable rather than allowing unrestricted model usage. <br/>Configurable Model Strategy: Designed model selection around query complexity and configurable model providers to balance response quality, latency, and API costs. <br/>Asynchronous Processing: Used Kafka for announcement processing to separate asynchronous event handling from the main request-response workflow.<br/>Performance Controls: Used Redis-based caching and rate limiting to reduce repeated processing and control request frequency.",
+    features: [
+      "Permission-Aware RAG & Enterprise AI Search — Employees can ask natural-language questions about approved internal documents. Retrieval respects user permissions, and generated responses include relevant source references and document context.",
+      "Advanced Document Lifecycle Management — Upload and manage multiple document versions, compare versions, select active versions, manage document expiration, and control document availability",
+      "AI-Powered Document Testing Before Publishing — Knowledge Editors can evaluate newly uploaded documents through AI queries before making them available to employees.",
+      "Granular Role-Based Access Control — Five distinct roles: Super Admin, Department Manager, Knowledge Editor, Employee, and Guest, with document-level permissions controlling viewing, downloading, and AI access.",
+      "Automated Employee Invitation & Onboarding — Managers invite employees through email. Employees receive invitations, accept them, set passwords, and proceed through the activation workflow.",
+      "Temporary Secure Document Sharing — Authorized users can generate document-sharing links with configurable expiration for temporary access by employees or guests.",
+      "Centralized AI Token Governance — Administrators can allocate individual or bulk monthly token quotas, monitor consumption, configure usage limits, and manage AI budgets.",
+      "Emergency AI Quota Requests — Employees can request additional AI tokens with a justification, allowing administrators to review and approve exceptional requests.",
+      "Intelligent LLM Model Routing — Route queries between Fast and Advanced models according to query complexity, with configurable model and response-token controls.",
+      "AI Cost & Usage Analytics — Monitor token consumption, model-wise usage, department-level spending, request costs, and quota utilization.",
+      "Event-Driven Announcements — Apache Kafka supports asynchronous announcement processing across the platform.",
+      "Backend Security & Operational Controls — JWT authentication, Spring Security, document access controls, audit logging, Redis-based rate limiting, and controlled AI service integration."
+    ],
+    videoUrl: "/videos/KnowledgeHub_AI.mp4",
+    github: "https://github.com/neelgujarathi/knowledgehub-ai-showcase", 
+    access: "Source Code: Maintained privately. The public repository contains project documentation, architecture diagrams, feature descriptions, and application screenshots. Source access can be shared upon request" 
+  },
   {
     id: "agrinova",
-    number: "01",
+    number: "02",
     name: "AgriNova - AI-Powered Smart Agriculture Platform",
     icon: Sprout,
     tagline: "Multi-Role Agri-Tech Ecosystem with AI Crop Diagnostics, Voice Assistant & Marketplace",
@@ -37,7 +73,7 @@ const projects = [
   },
   {
     id: "aura",
-    number: "02",
+    number: "03",
     name: "CareerConnect - AI Powered Job Portal",
     icon: Globe,
     tagline: "AI-Powered Hiring & Interview Preparation Platform",
@@ -60,7 +96,7 @@ const projects = [
   },
   {
     id: "petguard",
-    number: "03",
+    number: "04",
     name: "ZoomClone - Real Time Video Calling Web App",
     icon: Heart,
     tagline: "Real-Time Video Communication Platform with WebRTC & Scalable Socket Architecture",
@@ -83,7 +119,7 @@ const projects = [
   },
   {
     id: "gyansetu",
-    number: "04",
+    number: "05",
     name: "Wanderlust : Accommodation Booking site",
     icon: BookOpen,
     tagline: "Full-Stack Accommodation Booking Platform with Secure Listings & Cloud Media Management",
@@ -106,7 +142,7 @@ const projects = [
   },
   {
     id: "cuda",
-    number: "05",
+    number: "06",
     name: "E-Commerce Offset Printing Product Website",
     icon: Cpu,
     tagline: "Custom Printing E-Commerce Platform with Dynamic Order Management & Email Automation",
@@ -129,7 +165,7 @@ const projects = [
   },
   {
     id: "ecommerce",
-    number: "06",
+    number: "07",
     name: "Task Management System",
     icon: ShoppingCart,
     tagline: "Full-Stack Task Management System with Role-Based Access & Real-Time Notifications.",
