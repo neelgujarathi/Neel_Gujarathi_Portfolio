@@ -14,7 +14,7 @@ const projects = [
     tags: [
       "Java 17+", "Spring Boot ", "Spring Security", "Spring Data JPA","React", "TypeScript",
       "Python",  "FastAPI", "LangChain", "RAG", "GroqCloud API", "ChromaDB", "PostgreSQL", "Redis", 
-      "Apache Kafka", "RESTful APIs", "JWT",
+      "Apache Kafka", "RESTful APIs", "JWT","RBAC"
 
     ],
     problem:
